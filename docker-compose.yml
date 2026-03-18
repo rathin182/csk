@@ -1,0 +1,36 @@
+services:
+
+  frontend:
+    build: ./frontend
+    container_name: realestate_frontend
+    restart: always
+    ports:
+      - "8080:80"
+    networks:
+      - realestate_network
+
+  backend:
+    build: ./backend
+    container_name: realestate_backend
+    restart: always
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./backend/.env
+    networks:
+      - realestate_network
+    depends_on:
+      - whisper
+
+  whisper:
+    build: ./whisper-service
+    container_name: realestate_whisper
+    restart: always
+    ports:
+      - "8001:8001"
+    networks:
+      - realestate_network
+
+networks:
+  realestate_network:
+    driver: bridge
